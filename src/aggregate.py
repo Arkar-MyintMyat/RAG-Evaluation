@@ -91,9 +91,10 @@ def fig_outcomes(per_q, premise_scores=None):
     import matplotlib; matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     BLUE, ORANGE, INK, INK2, GRID, SURF = "#2a78d6", "#eb6834", "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
-    labels = {"single_hop_abstract": "Single-hop (abstract)", "single_hop_body": "Single-hop (body page)", "paraphrase": "Paraphrase (no keywords)",
-              "multi_hop": "Multi-hop (2 papers)", "false_premise": "False premise", "unindexed_doc": "Listed doc, not indexed",
-              "inventory_mismatch": "Wrong file for title", "out_of_corpus": "Out of corpus"}
+    # same names as in the report tables
+    labels = {"single_hop_abstract": "Single paper, abstract", "single_hop_body": "Single paper, body page", "paraphrase": "Reworded",
+              "multi_hop": "Two papers", "false_premise": "False premise", "unindexed_doc": "Listed but not indexed",
+              "inventory_mismatch": "Wrong file for title", "out_of_corpus": "Outside collection"}
     types = [t for t in TYPE_ORDER if t in set(per_q.question_type)]
     ret, outc = [], []
     for t in types:
@@ -109,7 +110,7 @@ def fig_outcomes(per_q, premise_scores=None):
     fig, ax = plt.subplots(figsize=(6.6, 3.1), dpi=200)
     fig.patch.set_facecolor(SURF); ax.set_facecolor(SURF)
     y = range(len(types)); h = 0.36
-    for k, (vals, col, lab) in enumerate([(ret, BLUE, "All gold documents retrieved (top-5)"), (outc, ORANGE, "Expected behaviour: answered (answerable) / abstained (must-abstain)")]):
+    for k, (vals, col, lab) in enumerate([(ret, BLUE, "Gold paper(s) in top 5"), (outc, ORANGE, "Expected behaviour: answered / refused / premise corrected")]):
         ys = [i - h / 2 - 0.02 + k * (h + 0.04) for i in y]
         for yy, v in zip(ys, vals):
             if v == v:
@@ -123,8 +124,8 @@ def fig_outcomes(per_q, premise_scores=None):
     for s in ax.spines.values(): s.set_visible(False)
     ax.tick_params(length=0)
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color=BLUE, label="All gold documents retrieved (top-5)"),
-                       Patch(color=ORANGE, label="Expected behaviour: answered / abstained / premise corrected (judge)")], loc="lower center", bbox_to_anchor=(0.42, 1.0), ncol=1, fontsize=6.5, frameon=False, labelcolor=INK)
+    ax.legend(handles=[Patch(color=BLUE, label="Gold paper(s) in top 5"),
+                       Patch(color=ORANGE, label="Expected behaviour: answered / refused / premise corrected (premise: judge)")], loc="lower center", bbox_to_anchor=(0.42, 1.0), ncol=1, fontsize=6.5, frameon=False, labelcolor=INK)
     fig.tight_layout()
     fig.savefig(FIG / "fig1_outcomes_by_type.png", facecolor=SURF); plt.close(fig)
 

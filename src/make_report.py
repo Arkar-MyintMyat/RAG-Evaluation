@@ -82,7 +82,7 @@ def add_appendix(d, sysd, ret):
     hstyle = next(p.style for p in d.paragraphs if p.style.name.lower() == "heading 3")
     d.add_paragraph("Appendix", style=hstyle)
     fp0 = d.add_paragraph(); fp0.add_run().add_picture(str(ROOT / "results" / "figures" / "fig1_outcomes_by_type.png"), width=Cm(14))
-    d.add_paragraph("Figure A1. Retrieval (blue) and expected behaviour (orange) per question type, judge-free (n=62).", style="normal1").runs[0].font.size = Pt(8)
+    d.add_paragraph("Figure A1. Gold paper(s) in top 5 (blue) and expected behaviour (orange) per question type (n=62). Everything is judge-free except premise correction, which GPT OSS 120B judged.", style="normal1").runs[0].font.size = Pt(8)
     # A1 full Ragas table
     d.add_paragraph("Table A1. All Ragas scores per question type (mean; GPT OSS 120B). n/a = metric not applicable to the type.", style="normal1").runs[0].font.size = Pt(8)
     metrics = [("faithfulness", "Faith."), ("answer_relevancy", "Relev."), ("llm_context_precision_with_reference", "Ctx prec."), ("context_recall", "Ctx rec."),
@@ -254,7 +254,7 @@ def main():
          f"On the positive side it is fast and stable: median {lat_c['median']:.1f} s per answer (90% under {lat_c['p90']:.1f} s), {lat_x['median']:.1f} s for retrieval only, the same chunks on every repeat, and no errors at two parallel requests."),
         ("**How far I trust the numbers.** "
          f"The two judges agreed on faithfulness in {agr('faithfulness','binary_agreement(>=0.5)')} of cases and on factual correctness in {agr('factual_correctness','binary_agreement(>=0.5)')}; "
-         f"re-running the same judge changed factual correctness by {stab('factual_correctness')} on average. Faithfulness can be misleading (the AgentSquare case), \"I don't know\" answers get no faithfulness score, and "
+         f"re-running the same judge changed factual correctness by {stab('factual_correctness')} on average. Faithfulness can be misleading (the AgentSquare case), \"I don't know\" answers are scored 0 for faithfulness (so low faithfulness can mean the system gave up, not that it made things up), and "
          f"one answer was marked partly wrong only because my reference was incomplete. Because of this, factual correctness is pessimistic overall: B06 lists all four SpecSuite-Core specifications correctly but scored {sanity('B06','factual_correctness')}, because my reference also described each one. With 1 to 26 questions per type and no human labels, the numbers show clear differences between types, not exact quality levels."),
     ]
     last = tb

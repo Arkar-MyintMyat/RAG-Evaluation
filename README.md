@@ -167,6 +167,8 @@ All details are in `results/coverage.csv` and `results/coverage_summary.json`.
 
 - **Repeat run:** GPT OSS re-scored 12 items. Scores changed by about 0.07 on average.
 - **Judge-free check:** LLM context recall agreed with the judge-free ID-based recall in 87% of cases.
+- **"I don't know" answers:** Ragas gives them faithfulness 0, and they are included in the means. Without them, faithfulness would be 0.75 instead of 0.56 for two-paper questions, 0.88 instead of 0.59 for reworded ones and 0.84 instead of 0.63 for false-premise ones. So low faithfulness for these types mostly means the system gave up, not that it made things up.
+- **Context precision, n=45:** Gemma returned no score for one item (B15), so the judge comparison for this metric uses 45 items.
 
 All numbers are in `results/summary.json` (`ragas` section).
 
